@@ -1,0 +1,9 @@
+package com.renat.supportagent.client.dto;
+
+import com.fasterxml.jackson.annotation.JsonProperty;
+
+public record MailpitAddress(
+        @JsonProperty("Name") String name,
+        @JsonProperty("Address") String address
+) {
+}
