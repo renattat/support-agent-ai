@@ -4,9 +4,11 @@ import com.renat.supportagent.model.AgentResponse;
 import com.renat.supportagent.model.IncomingEmail;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
+import org.springframework.context.annotation.Primary;
 import org.springframework.stereotype.Component;
 
 @Component
+@Primary
 public class AgentEmailHandler implements EmailHandler {
     private static final Logger log = LoggerFactory.getLogger(AgentEmailHandler.class);
 

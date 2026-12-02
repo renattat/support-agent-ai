@@ -17,8 +17,10 @@ public class MailpitClient {
     private final RestClient rest;
     private final String inboxAddress;
 
-    public MailpitClient(RestClient rest, InboxProperties props) {
-        this.rest = rest;
+    public MailpitClient(RestClient.Builder restClientBuilder, InboxProperties props) {
+        this.rest = restClientBuilder
+                .baseUrl(props.baseUrl())
+                .build();
         this.inboxAddress = props.address();
     }
 
@@ -45,7 +47,7 @@ public class MailpitClient {
      */
     public MailpitMessage getMessage(String id) {
         return rest.get()
-                .uri("/api/v1/messages/{id}", id)
+                .uri("/api/v1/message/{id}", id)
                 .retrieve()
                 .body(MailpitMessage.class);
     }
